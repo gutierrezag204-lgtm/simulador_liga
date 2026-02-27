@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}{{ liga.nombre }}{% endblock %}
+
+{% block content %}
+{% if liga_finalizada %}
+
+<div class="podio-container">
+
+    <h2>🏆 Podio Final</h2>
+
+    <div class="podio">
+
+        <div class="segundo">
+            <h3>🥈 2° Lugar</h3>
+            <p>{{ podio[1].nombre }}</p>
+            <span>{{ podio[1].PTS }} pts</span>
+        </div>
+
+        <div class="primero">
+            <h3>🥇 Campeón</h3>
+            <p>{{ podio[0].nombre }}</p>
+            <span>{{ podio[0].PTS }} pts</span>
+        </div>
+
+        <div class="tercero">
+            <h3>🥉 3° Lugar</h3>
+            <p>{{ podio[2].nombre }}</p>
+            <span>{{ podio[2].PTS }} pts</span>
+        </div>
+        {% if liga_finalizada %}
+        <div class="card" style="text-align:center; margin-top:20px;">
+        <a href="/" class="btn">Crear Nueva Liga</a>
+         </div>
+        {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+<h1>{{ liga.nombre }}</h1>
+
+<!-- PARTIDOS -->
+{% for numero in jornadas.keys()|sort %}
+<div class="card">
+    <h2>Jornada {{ numero }}</h2>
+
+    {% for partido in jornadas[numero] %}
+    <form method="POST" action="/registrar_resultado/{{ partido.id }}">
+        <div class="partido">
+
+            <span class="equipo">
+                {{ equipos_dict[partido.equipo_local_id] }}
+            </span>
+
+            <input type="number"
+                   name="goles_local"
+                   min="0"
+                   required
+                   value="{{ partido.goles_local if partido.jugado else '' }}">
+
+            <strong>vs</strong>
+
+            <input type="number"
+                   name="goles_visitante"
+                   min="0"
+                   required
+                   value="{{ partido.goles_visitante if partido.jugado else '' }}">
+
+            <span class="equipo">
+                {{ equipos_dict[partido.equipo_visitante_id] }}
+            </span>
+
+            <button type="submit">
+                {{ "Actualizar" if partido.jugado else "Guardar" }}
+            </button>
+
+        </div>
+    </form>
+    {% endfor %}
+</div>
+{% endfor %}
+
+<!-- TABLA -->
+<div class="card">
+    <h2>Tabla de Clasificación</h2>
+
+    {% if tabla %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Equipo</th>
+                <th>PJ</th>
+                <th>PG</th>
+                <th>PE</th>
+                <th>PP</th>
+                <th>GF</th>
+                <th>GC</th>
+                <th>DG</th>
+                <th>PTS</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for equipo in tabla %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ equipo.nombre }}</td>
+                <td>{{ equipo.PJ }}</td>
+                <td>{{ equipo.PG }}</td>
+                <td>{{ equipo.PE }}</td>
+                <td>{{ equipo.PP }}</td>
+                <td>{{ equipo.GF }}</td>
+                <td>{{ equipo.GC }}</td>
+                <td>{{ equipo.DG }}</td>
+                <td><strong>{{ equipo.PTS }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No hay datos todavía.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

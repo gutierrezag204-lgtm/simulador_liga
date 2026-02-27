@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Equipos{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Registrar Equipos</h2>
+
+    <form method="POST">
+        {% for i in range(liga.cantidad_equipos) %}
+            <input type="text" name="equipo_{{ i }}" placeholder="Nombre equipo {{ i+1 }}" required>
+        {% endfor %}
+
+        <button type="submit">Guardar Equipos</button>
+    </form>
+</div>
+
+{% endblock %}

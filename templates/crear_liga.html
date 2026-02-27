@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Crear Liga{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Crear Liga</h2>
+
+    <form method="POST">
+        <input type="text" name="nombre" placeholder="Nombre de la liga" required>
+
+        <select name="tipo">
+            <option value="ida">Solo ida</option>
+            <option value="ida_vuelta">Ida y vuelta</option>
+        </select>
+
+        <input type="number" name="cantidad" placeholder="Cantidad de equipos" min="2" required>
+
+        <button type="submit">Crear</button>
+    </form>
+</div>
+
+{% endblock %}
